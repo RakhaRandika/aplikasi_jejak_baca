@@ -22,3 +22,34 @@ void main() {
     expect(b.penerbit, isNull);
   });
 }
+
+  // Widget _buildList() {
+  //   return RefreshIndicator(
+  //     onRefresh: _refresh,
+  //     child: ListView.builder(
+  //       physics: const AlwaysScrollableScrollPhysics(),
+  //       padding: const EdgeInsets.all(16),
+  //       itemCount: _books.length,
+  //       itemBuilder: (context, index) {
+  //         final book = _books[index];
+  //         return ListTile(
+  //           leading: BookCover(
+  //             coverUrl: book.coverUrl,
+  //             width: 40,
+  //             height: 56,
+  //             borderRadius: 6,
+  //           ),
+  //           title: Text(book.judul),
+  //           subtitle: Text(book.penulis),
+  //           trailing: IconButton(
+  //             icon: Icon(
+  //               _isInShelf(book) ? Icons.bookmark : Icons.bookmark_border,
+  //               color: _isInShelf(book) ? AppColors.orange : AppColors.grey,
+  //             ),
+  //             onPressed: () => _toggleShelf(book),
+  //           ),
+  //           onTap: () => _openDetail(book),
+  //         );
+  //       },
+  //     ),
+  //   );
