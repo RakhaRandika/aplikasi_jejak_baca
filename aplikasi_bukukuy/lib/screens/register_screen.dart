@@ -161,19 +161,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  Widget _buildScrollFill(Widget child) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: IntrinsicHeight(child: child),
-          ),
-        );
-      },
-    );
-  }
-
   Widget _buildHeader() {
     return Column(
       children: [
@@ -256,67 +243,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  Widget _buildPrompt() {
-    return Row(
-      children: [
-        const Spacer(),
-        const Text(
-          'Sudah punya akun?',
-          style: TextStyle(color: AppColors.grey, fontSize: 13),
-        ),
-        TextButton(
-          onPressed: _isSubmitting ? null : () => Get.back(),
-          child: const Text(
-            'Masuk',
-            style: TextStyle(
-              color: AppColors.orange,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
-            ),
-          ),
-        ),
-        const Spacer(),
-      ],
-    );
-  }
-
-  Widget _buildSubmitButton(String label, VoidCallback onPressed) {
-    return Row(
-      children: [
-        Expanded(
-          child: ElevatedButton(
-            onPressed: _isSubmitting ? null : onPressed,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
-              foregroundColor: AppColors.white,
-              disabledBackgroundColor: AppColors.navy.withValues(alpha: 0.6),
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: _isSubmitting
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: AppColors.white,
-                    ),
-                  )
-                : Text(
-                    label,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15,
-                    ),
-                  ),
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildForm() {
     return Column(
       children: [
@@ -364,6 +290,80 @@ class _RegisterScreenState extends State<RegisterScreen> {
         const SizedBox(height: 24),
         _buildSubmitButton('Daftar', _register),
       ],
+    );
+  }
+
+  Widget _buildSubmitButton(String label, VoidCallback onPressed) {
+    return Row(
+      children: [
+        Expanded(
+          child: ElevatedButton(
+            onPressed: _isSubmitting ? null : onPressed,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.navy,
+              foregroundColor: AppColors.white,
+              disabledBackgroundColor: AppColors.navy.withValues(alpha: 0.6),
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: _isSubmitting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.white,
+                    ),
+                  )
+                : Text(
+                    label,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                    ),
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPrompt() {
+    return Row(
+      children: [
+        const Spacer(),
+        const Text(
+          'Sudah punya akun?',
+          style: TextStyle(color: AppColors.grey, fontSize: 13),
+        ),
+        TextButton(
+          onPressed: _isSubmitting ? null : () => Get.back(),
+          child: const Text(
+            'Masuk',
+            style: TextStyle(
+              color: AppColors.orange,
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
+            ),
+          ),
+        ),
+        const Spacer(),
+      ],
+    );
+  }
+
+  Widget _buildScrollFill(Widget child) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: IntrinsicHeight(child: child),
+          ),
+        );
+      },
     );
   }
 }

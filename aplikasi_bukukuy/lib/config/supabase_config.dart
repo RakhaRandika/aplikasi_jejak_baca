@@ -1,4 +1,3 @@
-// Alamat project dan publishable key Supabase.
 class SupabaseConfig {
   static const url = String.fromEnvironment(
     'SUPABASE_URL',

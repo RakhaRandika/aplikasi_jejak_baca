@@ -3,7 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import '../models/user.dart';
 import 'api_service.dart';
 
-// Login, register, dan logout lewat Supabase Auth.
 class AuthService {
   static User? currentUser;
 
@@ -71,7 +70,6 @@ class AuthService {
     try {
       await _auth.signOut();
     } catch (_) {
-      // abaikan, sesi lokal sudah dihapus
     }
   }
 

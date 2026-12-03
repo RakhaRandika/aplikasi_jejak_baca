@@ -450,21 +450,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return Row(children: children);
   }
 
-  Widget _buildStateMessage(List<Widget> children) {
-    return Column(
-      children: [
-        const Spacer(),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          child: Row(
-            children: [Expanded(child: Column(children: children))],
-          ),
-        ),
-        const Spacer(),
-      ],
-    );
-  }
-
   Widget _buildError(String message, VoidCallback onRetry) {
     return _buildStateMessage([
       const Icon(Icons.wifi_off, size: 48, color: AppColors.grey),
@@ -480,5 +465,20 @@ class _HomeScreenState extends State<HomeScreen> {
         child: const Text('Coba lagi'),
       ),
     ]);
+  }
+
+  Widget _buildStateMessage(List<Widget> children) {
+    return Column(
+      children: [
+        const Spacer(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Row(
+            children: [Expanded(child: Column(children: children))],
+          ),
+        ),
+        const Spacer(),
+      ],
+    );
   }
 }

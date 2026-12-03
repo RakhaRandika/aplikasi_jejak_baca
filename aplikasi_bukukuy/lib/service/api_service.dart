@@ -14,7 +14,6 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-// Mengambil data buku dan rak bacaan dari Supabase.
 class ApiService {
   static const _timeout = Duration(seconds: 30);
 

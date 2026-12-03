@@ -147,19 +147,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildScrollFill(Widget child) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: IntrinsicHeight(child: child),
-          ),
-        );
-      },
-    );
-  }
-
   Widget _buildHeader() {
     return Column(
       children: [
@@ -242,28 +229,37 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildPrompt() {
-    return Row(
+  Widget _buildForm() {
+    return Column(
       children: [
-        const Spacer(),
-        const Text(
-          'Belum punya akun?',
-          style: TextStyle(color: AppColors.grey, fontSize: 13),
+        AuthField(
+          label: 'EMAIL',
+          hint: 'nama@email.com',
+          controller: _emailController,
+          keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.next,
         ),
-        TextButton(
-          onPressed: _isSubmitting
-              ? null
-              : () => Get.toNamed(AppRoutes.register),
-          child: const Text(
-            'Daftar sekarang',
-            style: TextStyle(
-              color: AppColors.orange,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
+        const SizedBox(height: 16),
+        AuthField(
+          label: 'KATA SANDI',
+          hint: '••••••••',
+          controller: _passwordController,
+          obscureText: _hidePassword,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _isSubmitting ? null : _login(),
+          suffixIcon: IconButton(
+            icon: Icon(
+              _hidePassword
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
+              color: AppColors.grey,
+              size: 20,
             ),
+            onPressed: () => setState(() => _hidePassword = !_hidePassword),
           ),
         ),
-        const Spacer(),
+        const SizedBox(height: 24),
+        _buildSubmitButton('Masuk', _login),
       ],
     );
   }
@@ -305,38 +301,42 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildForm() {
-    return Column(
+  Widget _buildPrompt() {
+    return Row(
       children: [
-        AuthField(
-          label: 'EMAIL',
-          hint: 'nama@email.com',
-          controller: _emailController,
-          keyboardType: TextInputType.emailAddress,
-          textInputAction: TextInputAction.next,
+        const Spacer(),
+        const Text(
+          'Belum punya akun?',
+          style: TextStyle(color: AppColors.grey, fontSize: 13),
         ),
-        const SizedBox(height: 16),
-        AuthField(
-          label: 'KATA SANDI',
-          hint: '••••••••',
-          controller: _passwordController,
-          obscureText: _hidePassword,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _isSubmitting ? null : _login(),
-          suffixIcon: IconButton(
-            icon: Icon(
-              _hidePassword
-                  ? Icons.visibility_off_outlined
-                  : Icons.visibility_outlined,
-              color: AppColors.grey,
-              size: 20,
+        TextButton(
+          onPressed: _isSubmitting
+              ? null
+              : () => Get.toNamed(AppRoutes.register),
+          child: const Text(
+            'Daftar sekarang',
+            style: TextStyle(
+              color: AppColors.orange,
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
             ),
-            onPressed: () => setState(() => _hidePassword = !_hidePassword),
           ),
         ),
-        const SizedBox(height: 24),
-        _buildSubmitButton('Masuk', _login),
+        const Spacer(),
       ],
+    );
+  }
+
+  Widget _buildScrollFill(Widget child) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: IntrinsicHeight(child: child),
+          ),
+        );
+      },
     );
   }
 }

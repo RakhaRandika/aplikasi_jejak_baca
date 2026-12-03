@@ -250,17 +250,6 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        color: AppColors.navy,
-      ),
-    );
-  }
-
   Widget _buildStatusPicker() {
     final children = <Widget>[];
     for (final status in ReadingStatus.values) {
@@ -296,5 +285,16 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
       );
     }
     return Row(children: children);
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Text(
+      title,
+      style: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.navy,
+      ),
+    );
   }
 }
